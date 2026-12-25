@@ -1,4 +1,4 @@
-# Validate and process station contributions from Decap CMS
+# Validate and process station contributions from Sveltia CMS
 # Triggers on PRs to contributions branch (from Open Authoring)
 
 name: Validate Station Contributions
