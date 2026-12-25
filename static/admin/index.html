@@ -9,23 +9,22 @@
     body {
       font-family: system-ui, -apple-system, sans-serif;
       margin: 0;
-      padding-bottom: 60px; /* Space for footer */
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
     }
-    /* Keep the CMS above the fixed footer */
-    .app-shell {
-      bottom: 38px !important;
-      height: auto !important;
+    /* Sveltia CMS renders in here and fills the space above the footer */
+    #nc-root {
+      position: relative;
+      flex: 1;
+      min-height: 0;
     }
     /* Custom footer with fork notice and attribution */
     .custom-footer {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
       background: rgba(255,255,255,0.98);
       border-top: 1px solid #e5e7eb;
       padding: 10px 16px;
-      z-index: 1000;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -63,9 +62,6 @@
       text-decoration: underline;
     }
     @media (max-width: 600px) {
-      .app-shell {
-        bottom: 64px !important;
-      }
       .custom-footer {
         flex-direction: column;
         text-align: center;
@@ -74,6 +70,7 @@
   </style>
 </head>
 <body>
+  <div id="nc-root"></div>
   <!-- Pinned Sveltia CMS. Change the version and the hash together, see CONTRIBUTING.md -->
   <script
     src="https://unpkg.com/@sveltia/cms@5.23.0/dist/sveltia-cms.js"

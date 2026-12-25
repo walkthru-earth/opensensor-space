@@ -173,7 +173,7 @@ The next deploy (or `workflow_dispatch`) pulls the latest YAMLs, rebuilds `stati
    ```
 
 3. Put the version in the `src` and the hash after `sha384-` in the `integrity` attribute. Do not commit the downloaded file.
-4. Open `/admin/` and check that the sign in page appears. If the hash is wrong, the browser refuses the script and only the footer shows.
+4. Preview the page before you merge. Run `python3 -m http.server 8000 --bind 127.0.0.1 --directory static`, open `http://localhost:8000/admin/` and check that the sign in page appears. If the hash is wrong, the browser refuses the script and only the footer shows.
 
 An exact version gets no fixes by itself, so check for a new one from time to time.
 
