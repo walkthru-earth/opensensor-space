@@ -11,12 +11,10 @@
       margin: 0;
       padding-bottom: 60px; /* Space for footer */
     }
-    /* Hide Decap logo and Netlify credit icon */
-    [class*="AppMainContainer"] > a[href*="decap"],
-    a[href="https://decapcms.org"],
-    [class*="NetlifyCreditIcon"] svg,
-    [class*="NetlifyCreditIcon"] {
-      display: none !important;
+    /* Keep the CMS above the fixed footer */
+    .app-shell {
+      bottom: 38px !important;
+      height: auto !important;
     }
     /* Custom footer with fork notice and attribution */
     .custom-footer {
@@ -65,6 +63,9 @@
       text-decoration: underline;
     }
     @media (max-width: 600px) {
+      .app-shell {
+        bottom: 64px !important;
+      }
       .custom-footer {
         flex-direction: column;
         text-align: center;
@@ -73,7 +74,11 @@
   </style>
 </head>
 <body>
-  <script src="https://unpkg.com/decap-cms@^3.9.0/dist/decap-cms.js"></script>
+  <!-- Pinned Sveltia CMS. Change the version and the hash together, see CONTRIBUTING.md -->
+  <script
+    src="https://unpkg.com/@sveltia/cms@5.23.0/dist/sveltia-cms.js"
+    integrity="sha384-ThohpFBpEmrOG2gLSeeAkWxPu+/9ZeNPYpz1p5/RTZgmOrfAbTf3YyvPuVbB1T9J"
+    crossorigin="anonymous"></script>
   <div class="custom-footer">
     <div class="fork-notice">
       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">

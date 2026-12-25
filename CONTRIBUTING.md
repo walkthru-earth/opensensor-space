@@ -5,7 +5,7 @@
 1. Go to [opensensor.space/admin](https://opensensor.space/admin/)
 2. Sign in with GitHub (this forks the repo to your account)
 3. Fill out the station form and save
-4. Decap CMS opens a PR from your fork to the `contributions` branch
+4. Choose Send for Review. Sveltia CMS then opens a PR from your fork to the `contributions` branch
 5. Automated validation runs against your S3 path
 6. A maintainer flips `status` from `pending` to `approved` and merges
 7. On the next deploy, your station appears on the dashboard
@@ -14,7 +14,7 @@
 
 ```mermaid
 flowchart LR
-  A[Contributor] -->|1. submit form| B[Decap CMS<br/>/admin]
+  A[Contributor] -->|1. submit form| B[Sveltia CMS<br/>/admin]
   B -->|2. fork + PR| C[contributions branch]
   C -->|3. validate-station-contributions.yml<br/>UUIDv7 + S3 ls| V[PR comment pass/fail]
   V -->|4. maintainer approves status| C
@@ -28,7 +28,7 @@ flowchart LR
 ```mermaid
 sequenceDiagram
   actor C as Contributor
-  participant CMS as Decap CMS
+  participant CMS as Sveltia CMS
   participant Fork as Contributor Fork
   participant CB as contributions branch
   participant VW as validate workflow
@@ -99,18 +99,18 @@ flowchart TB
 |---|---|
 | `main` | Production site, built by `deploy.yml` to GitHub Pages |
 | `contributions` | YAML source of truth for the station registry, CMS merges land here |
-| `cms/<user>/.../stations/<uuid>` | Ephemeral PR branches created by Decap CMS, auto-deleted on merge |
+| `cms/<user>/.../stations/<uuid>` | Ephemeral PR branches created by Sveltia CMS in the contributor fork, removed by the CMS after merge |
 
 ## Files
 
 | File | Location | Description |
 |---|---|---|
-| `content/stations/<id>.yml` | `contributions` | One YAML per station, written by Decap CMS |
+| `content/stations/<id>.yml` | `contributions` | One YAML per station, written by Sveltia CMS |
 | `sources/stations/stations.csv` | `main` | Materialized registry, regenerated every deploy |
 | `sources/stations/station_registry.sql` | `main` | Filters CSV to approved rows |
 | `sources/stations/all_stations.sql` | `main` | Hourly aggregation across all approved stations, multi-bucket aware |
 | `sources/stations/sync-yaml-to-csv.sql` | `main` | DuckDB script that reads YAMLs and writes the CSV |
-| `static/admin/config.yml` | `main` | Decap CMS field schema |
+| `static/admin/config.yml` | `main` | Sveltia CMS field schema |
 | `.github/workflows/deploy.yml` | `main` | Build and deploy, runs on push + daily cron |
 | `.github/workflows/validate-station-contributions.yml` | `main`, `contributions` | On CMS PR: UUIDv7 + S3 check |
 
@@ -158,6 +158,24 @@ A green check + `validation passed` comment means the PR is ready for maintainer
 3. Merge the PR into `contributions`
 
 The next deploy (or `workflow_dispatch`) pulls the latest YAMLs, rebuilds `stations.csv`, re-aggregates hourly data, and publishes.
+
+## Updating the CMS version
+
+`static/admin/index.html` loads one exact version of Sveltia CMS and checks it with a hash. Change both together.
+
+1. Find the latest version with `npm view @sveltia/cms version` and read its [release notes](https://github.com/sveltia/sveltia-cms/releases).
+2. Compute the hash of that version.
+
+   ```bash
+   VERSION=5.23.0
+   curl -fsSL -o sveltia-cms.js "https://unpkg.com/@sveltia/cms@$VERSION/dist/sveltia-cms.js"
+   openssl dgst -sha384 -binary sveltia-cms.js | openssl base64 -A
+   ```
+
+3. Put the version in the `src` and the hash after `sha384-` in the `integrity` attribute. Do not commit the downloaded file.
+4. Open `/admin/` and check that the sign in page appears. If the hash is wrong, the browser refuses the script and only the footer shows.
+
+An exact version gets no fixes by itself, so check for a new one from time to time.
 
 ## Local development
 
