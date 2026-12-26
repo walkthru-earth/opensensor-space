@@ -11,10 +11,21 @@ LOAD httpfs;
 SET s3_url_style = 'path';
 SET s3_region = 'us-west-2';
 
+-- DuckDB reads one remote file per thread, and the time goes to waiting on the
+-- network. The default of one thread per CPU core is slow for ~46,000 small files.
+SET threads = 128;
+
 SET VARIABLE station_globs = (
     SELECT list(storage_url || '**/*.parquet')
     FROM read_csv_auto('sources/stations/stations.csv')
     WHERE status = 'approved'
+);
+
+-- read_parquet() stops with an error when one glob matches no file, so a single
+-- station with an empty or moved folder would remove every station. glob()
+-- returns no row for it, and only files that exist are read.
+SET VARIABLE station_files = (
+    SELECT list(file) FROM glob(getvariable('station_globs'))
 );
 
 SELECT
@@ -45,7 +56,7 @@ SELECT
 
     count(*) as readings_count
 FROM read_parquet(
-    getvariable('station_globs'),
+    getvariable('station_files'),
     union_by_name = true,
     hive_partitioning = true
 )
