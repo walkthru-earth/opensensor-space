@@ -1,5 +1,8 @@
 # Contributing Stations to OpenSensor
 
+> [!NOTE]
+> **Station contributions through the admin page are paused since 2026-12-25.** Nobody can sign in at `/admin`, and the workflow that checked station pull requests is off. A sensor board that publishes a public `collection.json` can be registered in [walkthru-earth/opensensor-registry](https://github.com/walkthru-earth/opensensor-registry), one small file per Thing. The rest of this page describes how the admin page works when contributions are open.
+
 ## Quick Start
 
 1. Go to [opensensor.space/admin](https://opensensor.space/admin/)

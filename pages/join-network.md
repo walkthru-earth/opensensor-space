@@ -12,36 +12,29 @@ opensensor.space is a community-driven sensor network. Deploy sensors, share ope
     - **Cloud**: AWS S3, Google Cloud Storage, Azure Blob, Wasabi, Hetzner, etc.
     - **Open Data**: [Source Cooperative](https://source.coop) (recommended for public data)
     - **Local / Airgapped**: [MinIO](https://min.io), [Ceph](https://ceph.io), or [RustFS](https://github.com/rustfs/rustfs) for local edge networks
-3. **Register your station** - Use our registration form below
+3. **Register your sensor** - See the current options below
 4. **Share your insights** - Contribute dashboard improvements or new sensor implementations
 
 ## Register Your Station
 
-Ready to add your sensor station to the network? Use our registration form to submit your station details.
+<Alert status="warning">
+  <strong>Registration through the form on this site is paused since 2026-12-25.</strong> Stations that were registered before stay in the station list.
+</Alert>
+
+A sensor board that uploads a public `collection.json` to its own storage can be added to the [OpenSensor registry](https://github.com/walkthru-earth/opensensor-registry), with one small file per Thing.
 
 **Requirements:**
-1.  A **GitHub account** is required to authenticate and submit the registration.
-2.  Your **Object Storage Bucket** must be **publicly accessible** so the network can read your data.
+1.  A **GitHub account** to open the pull request.
+2.  A `collection.json` that **anyone can read over https**.
 
-<a href="https://opensensor.space/admin/" target="_blank" rel="external" class="inline-flex items-center px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-md transition-colors duration-200 no-underline">
+<a href="https://github.com/walkthru-earth/opensensor-registry#add-a-thing" target="_blank" rel="external" class="inline-flex items-center px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-md transition-colors duration-200 no-underline">
   <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
   </svg>
-  Register New Station
+  Open the Registry
 </a>
 
-<Details title="What information do I need to register?">
-
-To register your station, you'll need:
-- **Station Name**: A friendly name for your station
-- **Sensor Type**: The type of sensor hardware (Enviro+, custom, etc.)
-- **Station Type**: Indoor, Outdoor, or Moving
-- **Location**: Coordinates on a map (click to place marker)
-- **Storage URL**: Your S3-compatible storage path where data is stored
-
-The registration creates a pull request that our team reviews before adding your station to the network.
-
-</Details>
+The Raspberry Pi setup below does not use this path yet. You can still install it and collect data in your own storage.
 
 ## 1. Hardware Requirements
 
