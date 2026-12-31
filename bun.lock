@@ -1,5 +1,5 @@
 {
-  "lockfileVersion": 1,
+  "lockfileVersion": 3,
   "configVersion": 1,
   "workspaces": {
     "": {
@@ -26,14 +26,24 @@
     "cookie": ">=0.7.1",
     "dset": ">=3.1.4",
     "fast-xml-parser": ">=4.4.1",
-    "got@<11.8.5": ">=11.8.5",
+    "got@<11.8.5": {
+      ".": ">=11.8.5",
+    },
     "jsonwebtoken": ">=9.0.2",
-    "jsonwebtoken@<9.0.0": ">=9.0.2",
-    "nth-check@<2.0.1": ">=2.0.1",
+    "jsonwebtoken@<9.0.0": {
+      ".": ">=9.0.2",
+    },
+    "nth-check@<2.0.1": {
+      ".": ">=2.0.1",
+    },
     "serialize-javascript": ">=6.0.2",
     "sqlite3": ">=5.1.7",
-    "trim@<0.0.3": ">=0.0.3",
-    "undici@<5.19.1": ">=5.19.1",
+    "trim@<0.0.3": {
+      ".": ">=0.0.3",
+    },
+    "undici@<5.19.1": {
+      ".": ">=5.19.1",
+    },
   },
   "packages": {
     "@adobe/css-tools": ["@adobe/css-tools@4.4.4", "", {}, "sha512-Elp+iwUx5rN5+Y8xLt5/GRoG20WGoDCQ/1Fb+1LiGtvwbDavuSk0jhD/eZdckHAuzcDzccnkv+rEjyWfRx18gg=="],
@@ -1830,7 +1840,7 @@
 
     "tr46": ["tr46@5.1.1", "", { "dependencies": { "punycode": "^2.3.1" } }, "sha512-hdF5ZgjTqgAntKkklYw0R03MG2x/bSzTtkxmIRw/sTNV8YXsCJ1tfLAX23lhxhHJlEf3CRCOCGGWw3vI3GaSPw=="],
 
-    "trim": ["trim@0.0.1", "", {}, "sha512-YzQV+TZg4AxpKxaTHK3c3D+kRDCGVEE7LemdlQZoQXn0iennk10RsIoY6ikzAqJTc9Xjl9C1/waHom/J86ziAQ=="],
+    "trim": ["trim@1.0.1", "", {}, "sha512-3JVP2YVqITUisXblCDq/Bi4P9457G/sdEamInkyvCsjbTcXLXIiG7XCb4kGMFWh6JGXesS3TKxOPtrncN/xe8w=="],
 
     "trim-trailing-lines": ["trim-trailing-lines@1.1.4", "", {}, "sha512-rjUWSqnfTNrjbB9NQWfPMH/xRK1deHeGsHoVfpxJ++XeYXE0d6B1En37AHfw3jtfTU7dzMzZL2jjpe8Qb5gLIQ=="],
 

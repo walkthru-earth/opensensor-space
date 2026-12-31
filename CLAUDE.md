@@ -184,7 +184,7 @@ where ts::date between '${inputs.date_filter.start}'::date
 ## Running locally
 
 ```bash
-bun install
+bun install --frozen-lockfile    # Bun 1.4.5 from packageManager in package.json, same in CI
 bun run sources    # fetches and aggregates parquet from S3, writes .evidence/template/static/data/
 bun dev            # opens http://localhost:3000
 bun run build      # produces build/opensensor-space/ and runs scripts/generate-seo.js

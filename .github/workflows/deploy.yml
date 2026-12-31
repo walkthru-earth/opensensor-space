@@ -35,7 +35,8 @@ jobs:
       - name: Install Bun
         uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          # Reads "packageManager" in package.json, the same version as local work.
+          bun-version-file: package.json
 
       - name: Cache Bun dependencies
         uses: actions/cache@v4

@@ -1,0 +1,53 @@
+name: Build check
+
+# Builds the site on Linux and macOS. It publishes nothing.
+on:
+  pull_request:
+    paths:
+      - 'pages/**'
+      - 'components/**'
+      - 'sources/**'
+      - 'static/**'
+      - 'scripts/**'
+      - 'evidence.config.yaml'
+      - 'package.json'
+      - 'bun.lock'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      SEND_ANONYMOUS_USAGE_STATS: 'no'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # Only the station list. The full S3 scan runs in the deploy workflow.
+      - name: Build the station list
+        run: bun run sources:strict --queries station_registry
+
+      - name: Build the site
+        run: |
+          bun run build
+          test -s build/opensensor-space/index.html
+          test -s build/opensensor-space/sitemap.xml
