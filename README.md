@@ -16,9 +16,10 @@ Install Bun with one of these:
 ```bash
 curl -fsSL https://bun.sh/install | bash -s "bun-v1.4.5"
 pixi global install "bun=1.4.5"
+brew install oven-sh/bun/bun@1.4.5
 ```
 
-Homebrew only offers the newest Bun, which can differ from this version. Bun 1.3 cannot read `bun.lock`.
+Bun 1.3 cannot read `bun.lock`.
 
 ```bash
 bun install --frozen-lockfile
