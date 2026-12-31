@@ -162,7 +162,7 @@ The next deploy (or `workflow_dispatch`) pulls the latest YAMLs, rebuilds `stati
 ## Local development
 
 ```bash
-bun install
+bun install --frozen-lockfile    # Bun 1.4.5, see README.md for macOS and Linux setup
 bun run sources    # scans S3 via all_stations.sql, writes .evidence/template/static/data/
 bun run dev        # opens http://localhost:3000
 bun run build      # produces build/opensensor-space/ and runs SEO generation
