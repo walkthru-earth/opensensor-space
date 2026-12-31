@@ -135,7 +135,7 @@ SUMMARIZE
     SELECT
         *
     FROM
-        read_parquet('s3://us-west-2.opendata.source.coop/walkthru-earth/opensensor-space/enviroplus/station=019ab390-f291-7a30-bca8-381286e4c2aa/**/*.parquet', union_by_name=true, hive_partitioning=true);
+        read_parquet('s3://us-west-2.opendata.source.coop/walkthru-earth/opensensor-space-dev/archive/enviroplus/station=019ab390-f291-7a30-bca8-381286e4c2aa/**/*.parquet', union_by_name=true, hive_partitioning=true);
 ```
 
 ```sql latest_data_schema

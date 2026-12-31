@@ -19,7 +19,7 @@ Repo: https://github.com/walkthru-earth/opensensor-space
 ```mermaid
 flowchart LR
   subgraph S3[opendata.source.coop S3]
-    P1[walkthru-earth/opensensor-space<br/>enviroplus/station=A/year=Y/month=M/day=D/data_HHMM.parquet]
+    P1[walkthru-earth/opensensor-space-dev<br/>archive/enviroplus/station=A/year=Y/month=M/day=D/data_HHMM.parquet]
     P2[dataforcanada/... other contributor buckets]
   end
 
@@ -125,7 +125,7 @@ Every station publishes parquet under:
 - `HHMM` is a 15-minute bucket: `HH` is the UTC hour, `MM` is `00|15|30|45`
 - `storage_url` is expected to end with a trailing slash
 - Hive partitioning on `year`, `month`, `day` lets DuckDB prune files by WHERE clause
-- Primary bucket `s3://us-west-2.opendata.source.coop/walkthru-earth/opensensor-space/enviroplus/...` is the default; contributors can use their own bucket if it is publicly readable (AWS `--no-sign-request` works)
+- The two New Cairo stations have stopped, and their files are in the archive at `s3://us-west-2.opendata.source.coop/walkthru-earth/opensensor-space-dev/archive/enviroplus/...`. Write no new data there. Contributors can use their own bucket if it is publicly readable (AWS `--no-sign-request` works)
 
 ## Workflows
 
