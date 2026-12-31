@@ -1,4 +1,4 @@
-# OpenSensor Station Registration - Decap CMS Configuration
+# OpenSensor Station Registration - Sveltia CMS Configuration
 # OAuth via Cloudflare Workers - https://opensensor-auth.walkthru-earth.workers.dev
 
 backend:
@@ -14,7 +14,6 @@ publish_mode: editorial_workflow
 logo:
   src: https://opensensor.space/logo/weather_parquet.svg
   show_in_header: true
-locale: en
 
 # Point back to the main Evidence site
 site_url: https://opensensor.space
@@ -35,7 +34,7 @@ collections:
   - name: stations
     label: Sensor Stations
     label_singular: Station
-    description: "Register your sensor station. After saving changes, create a pull request from your fork to the contributions branch."
+    description: "Register your sensor station. After saving, choose Send for Review to open a pull request from your fork to the contributions branch."
     folder: content/stations
     create: true
     extension: yml

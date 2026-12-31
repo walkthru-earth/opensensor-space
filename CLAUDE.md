@@ -10,7 +10,7 @@ Repo: https://github.com/walkthru-earth/opensensor-space
 - Evidence.dev (`@evidence-dev/evidence` ^40.1.8), SvelteKit-based
 - DuckDB via `@evidence-dev/duckdb` for sources, duckdb-wasm for runtime queries
 - Bun for install/scripts (Node >= 22 fallback)
-- [Decap CMS](https://decapcms.org/) in Open Authoring mode, OAuth via a Cloudflare Worker (`opensensor-auth.walkthru-earth.workers.dev`), feeding the `contributions` branch
+- [Sveltia CMS](https://sveltiacms.app/) (pinned version with an integrity hash, see `CONTRIBUTING.md`) in Open Authoring mode, OAuth via a Cloudflare Worker (`opensensor-auth.walkthru-earth.workers.dev`), feeding the `contributions` branch
 - GitHub Pages deploy, GitHub Actions workflows
 - PostHog (`posthog-js`) for analytics
 
@@ -51,7 +51,7 @@ Two query modes:
 ```mermaid
 sequenceDiagram
   actor C as Contributor
-  participant CMS as Decap CMS<br/>(Open Authoring)
+  participant CMS as Sveltia CMS<br/>(Open Authoring)
   participant CB as contributions branch
   participant MA as main branch
   participant GP as GitHub Pages
@@ -72,8 +72,8 @@ Approval rule: a station only appears on the dashboard when its YAML `status` fi
 ## Branches
 
 - `main`: site source of truth, built and deployed
-- `contributions`: holds `content/stations/*.yml` and the CMS workflows. Stripped-down tree (no app code). Decap/Sveltia CMS PRs merge here
-- `cms/stations/<uuid7>`: ephemeral Decap CMS PR branches, delete after merge. For external (Open Authoring) contributors the branches live on the contributor's fork under `cms/<user>/opensensor-space/stations/<uuid>`
+- `contributions`: holds `content/stations/*.yml` and the CMS workflows. Stripped-down tree (no app code). Sveltia CMS PRs merge here
+- `cms/stations/<uuid7>`: ephemeral Sveltia CMS PR branches, delete after merge. For external (Open Authoring) contributors the branches live on the contributor's fork under `cms/<user>/opensensor-space/stations/<uuid>`
 - ~~`contributions-clean`~~: legacy, delete
 - ~~`station-update-*`~~: legacy bot-generated branches from the now-removed `process-approved-stations.yml` workflow, delete
 
@@ -95,8 +95,8 @@ Approval rule: a station only appears on the dashboard when its YAML `status` fi
 | `scripts/generate-seo.js` | Post-build: sitemap.xml, robots.txt, llms.txt, llms-full.txt |
 | `.github/workflows/deploy.yml` | Build and deploy to Pages, runs `sync-yaml-to-csv.sql` inline |
 | `.github/workflows/validate-station-contributions.yml` | On CMS PR: validate UUIDv7 + S3 path reachable, comment pass/fail |
-| `static/admin/config.yml` | Decap CMS config (collections, fields, OAuth backend) |
-| `static/admin/index.html` | Decap CMS entrypoint, served at `/admin` |
+| `static/admin/config.yml` | Sveltia CMS config (collections, fields, OAuth backend) |
+| `static/admin/index.html` | Sveltia CMS entrypoint, pinned version and hash, served at `/admin` |
 | `evidence.config.yaml` | Theme, plugins, color palette |
 | `DEV.md` | Detailed notes on the near-real-time URL construction |
 
