@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "scripts": {
     "build": "EVIDENCE_BUILD_DIR=./build/opensensor-space evidence build && node scripts/generate-seo.js ./build/opensensor-space",
-    "build:strict": "evidence build:strict && node scripts/generate-seo.js ./build/opensensor-space",
+    "build:strict": "EVIDENCE_BUILD_DIR=./build/opensensor-space evidence build:strict && node scripts/generate-seo.js ./build/opensensor-space",
     "dev": "evidence dev --open /",
     "test": "evidence build",
     "sources": "evidence sources",
