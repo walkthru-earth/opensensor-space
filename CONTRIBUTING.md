@@ -140,7 +140,7 @@ A station's `storage_url` must:
 
 where `HHMM` is a 15-minute bucket (`HH` the UTC hour, `MM` one of `00 15 30 45`).
 
-Default bucket: `s3://us-west-2.opendata.source.coop/walkthru-earth/opensensor-space/enviroplus/station=<id>/`. Contributors with their own public `source.coop` bucket (e.g. `dataforcanada/...`) are fully supported. The registry drives the parquet glob, no file edits required.
+The two New Cairo stations have stopped, and their files are in the archive at `s3://us-west-2.opendata.source.coop/walkthru-earth/opensensor-space-dev/archive/enviroplus/station=<id>/`. Write no new data there. Contributors with their own public `source.coop` bucket (e.g. `dataforcanada/...`) are fully supported. The registry drives the parquet glob, no file edits required.
 
 ### source.coop note
 

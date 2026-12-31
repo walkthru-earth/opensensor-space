@@ -290,7 +290,7 @@ Our sensor data is openly available:
 
 Example query:
 \`\`\`sql
-SELECT * FROM read_parquet('s3://us-west-2.opendata.source.coop/walkthru-earth/opensensor-space/enviroplus/**/*.parquet', union_by_name=true, hive_partitioning=true);
+SELECT * FROM read_parquet('s3://us-west-2.opendata.source.coop/walkthru-earth/opensensor-space-dev/archive/enviroplus/**/*.parquet', union_by_name=true, hive_partitioning=true);
 \`\`\`
 
 ## Technical Stack

@@ -51,12 +51,12 @@ The formula `floor((minute - 1) / 15) * 15` calculates:
 
 The storage URL in the registry uses S3 format:
 ```
-s3://us-west-2.opendata.source.coop/walkthru-earth/opensensor-space/enviroplus/station=XXX/
+s3://us-west-2.opendata.source.coop/walkthru-earth/opensensor-space-dev/archive/enviroplus/station=XXX/
 ```
 
 DuckDB-wasm needs HTTPS:
 ```
-https://us-west-2.opendata.source.coop.s3.amazonaws.com/walkthru-earth/opensensor-space/enviroplus/station=XXX/
+https://us-west-2.opendata.source.coop.s3.amazonaws.com/walkthru-earth/opensensor-space-dev/archive/enviroplus/station=XXX/
 ```
 
 The SQL `replace()` functions handle this conversion.

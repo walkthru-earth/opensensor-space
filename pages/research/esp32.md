@@ -349,7 +349,7 @@ flowchart TD
 Your actual Parquet files from the Raspberry Pi Zero W setup:
 
 ```
-s3://us-west-2.opendata.source.coop/walkthru-earth/opensensor-space/enviroplus/
+s3://us-west-2.opendata.source.coop/walkthru-earth/opensensor-space-dev/archive/enviroplus/
   station=019ab390-f291-7a30-bca8-381286e4c2aa/
     year=2025/month=12/day=03/
       data_2315.parquet  → 11.6 KB, 178 rows, 20 columns
